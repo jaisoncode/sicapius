@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto SICAPIUS - Apresentação</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideIn 0.8s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide:nth-child(2) { animation-delay: 0.2s; }
+        .slide:nth-child(3) { animation-delay: 0.4s; }
+        .slide:nth-child(4) { animation-delay: 0.6s; }
+        .slide:nth-child(5) { animation-delay: 0.8s; }
+        .slide:nth-child(6) { animation-delay: 1s; }
+
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .title-slide h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: #1e40af;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid #3b82f6;
+            transition: transform 0.3s ease;
+        }
+
+        .intro-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .intro-card h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .question-box {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .objective-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .objective-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        }
+
+        .objective-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .objective-card h3 {
+            color: #1e40af;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .materials-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .materials-table th {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .materials-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .materials-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .price {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .conclusions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .conclusion-card {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border-top: 5px solid #3b82f6;
+        }
+
+        .conclusion-card h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .slide {
+                padding: 25px;
+                margin-bottom: 20px;
+            }
+
+            .title-slide {
+                padding: 40px 25px;
+            }
+
+            .title-slide h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .question-box {
+                padding: 25px;
+                font-size: 1.1rem;
+            }
+
+            .intro-grid,
+            .objectives-grid,
+            .conclusions-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .materials-table {
+                font-size: 0.9rem;
+            }
+
+            .materials-table th,
+            .materials-table td {
+                padding: 12px 15px;
+            }
+        }
+
+        /* Estilos do Carrossel */
+        .carousel-container {
+            position: relative;
+            max-width: 400px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .project-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .indicator:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-btn.prev {
+            left: -20px;
+        }
+
+        .carousel-btn.next {
+            right: -20px;
+        }
+
+        @media (max-width: 480px) {
+            .title-slide h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .materials-table {
+                font-size: 0.8rem;
+            }
+
+            .materials-table th,
+            .materials-table td {
+                padding: 10px 12px;
+            }
+
+            .carousel-container {
+                max-width: 320px;
+                padding: 15px;
+            }
+
+            .carousel-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            .carousel-btn.prev {
+                left: -15px;
+            }
+
+            .carousel-btn.next {
+                right: -15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Slide Título -->
+        <div class="slide title-slide">
+            <h1>PROJETO SICAPIUS</h1>
+            <p class="subtitle">Sistema de Captação de Água da Chuva para Piscicultura e Irrigação Sustentável</p>
+            
+            <!-- Carrossel de Fotos -->
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-slide active">
+                        <svg width="300" height="200" viewBox="0 0 300 200" class="project-image">
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Céu -->
+                            <rect width="300" height="120" fill="url(#skyGrad)"/>
+                            <!-- Nuvens -->
+                            <ellipse cx="50" cy="30" rx="20" ry="12" fill="white" opacity="0.8"/>
+                            <ellipse cx="250" cy="40" rx="25" ry="15" fill="white" opacity="0.8"/>
+                            <!-- Chuva -->
+                            <line x1="60" y1="50" x2="55" y2="70" stroke="#4A90E2" stroke-width="2"/>
+                            <line x1="80" y1="45" x2="75" y2="65" stroke="#4A90E2" stroke-width="2"/>
+                            <line x1="100" y1="55" x2="95" y2="75" stroke="#4A90E2" stroke-width="2"/>
+                            <!-- Casa/Escola -->
+                            <rect x="120" y="80" width="80" height="60" fill="#8B4513"/>
+                            <polygon points="120,80 160,50 200,80" fill="#DC143C"/>
+                            <!-- Calha -->
+                            <rect x="115" y="75" width="90" height="8" fill="#666"/>
+                            <!-- Sistema de captação -->
+                            <rect x="210" y="90" width="15" height="40" fill="#4A90E2"/>
+                            <rect x="225" y="120" width="40" height="20" fill="#1E40AF"/>
+                            <!-- Chão -->
+                            <rect x="0" y="140" width="300" height="60" fill="#228B22"/>
+                            <!-- Texto -->
+                            <text x="150" y="190" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Sistema de Captação</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="carousel-slide">
+                        <svg width="300" height="200" viewBox="0 0 300 200" class="project-image">
+                            <!-- Fundo -->
+                            <rect width="300" height="200" fill="#E8F4FD"/>
+                            <!-- Tanque principal -->
+                            <ellipse cx="150" cy="120" rx="80" ry="40" fill="#4A90E2"/>
+                            <ellipse cx="150" cy="115" rx="80" ry="40" fill="#1E40AF"/>
+                            <!-- Peixes -->
+                            <ellipse cx="120" cy="115" rx="12" ry="6" fill="#FFD700"/>
+                            <ellipse cx="180" cy="125" rx="10" ry="5" fill="#FF6347"/>
+                            <ellipse cx="140" cy="130" rx="8" ry="4" fill="#32CD32"/>
+                            <!-- Bolhas -->
+                            <circle cx="100" cy="100" r="3" fill="white" opacity="0.7"/>
+                            <circle cx="200" cy="110" r="2" fill="white" opacity="0.7"/>
+                            <circle cx="160" cy="95" r="2.5" fill="white" opacity="0.7"/>
+                            <!-- Sistema de filtragem -->
+                            <rect x="250" y="80" width="30" height="50" fill="#666"/>
+                            <rect x="255" y="85" width="20" height="40" fill="#4A90E2"/>
+                            <!-- Tubulação -->
+                            <rect x="230" y="105" width="25" height="5" fill="#666"/>
+                            <!-- Texto -->
+                            <text x="150" y="190" text-anchor="middle" fill="#1E40AF" font-size="14" font-weight="bold">Piscicultura Educativa</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="carousel-slide">
+                        <svg width="300" height="200" viewBox="0 0 300 200" class="project-image">
+                            <!-- Fundo -->
+                            <rect width="300" height="200" fill="#F0F8E8"/>
+                            <!-- Solo -->
+                            <rect x="0" y="150" width="300" height="50" fill="#8B4513"/>
+                            <!-- Canteiros -->
+                            <rect x="30" y="120" width="60" height="30" fill="#228B22"/>
+                            <rect x="120" y="120" width="60" height="30" fill="#228B22"/>
+                            <rect x="210" y="120" width="60" height="30" fill="#228B22"/>
+                            <!-- Plantas -->
+                            <circle cx="50" cy="115" r="8" fill="#32CD32"/>
+                            <circle cx="70" cy="115" r="8" fill="#32CD32"/>
+                            <circle cx="140" cy="115" r="8" fill="#90EE90"/>
+                            <circle cx="160" cy="115" r="8" fill="#90EE90"/>
+                            <circle cx="230" cy="115" r="8" fill="#ADFF2F"/>
+                            <circle cx="250" cy="115" r="8" fill="#ADFF2F"/>
+                            <!-- Sistema de irrigação -->
+                            <rect x="0" y="100" width="300" height="3" fill="#4A90E2"/>
+                            <line x1="60" y1="100" x2="60" y2="120" stroke="#4A90E2" stroke-width="2"/>
+                            <line x1="150" y1="100" x2="150" y2="120" stroke="#4A90E2" stroke-width="2"/>
+                            <line x1="240" y1="100" x2="240" y2="120" stroke="#4A90E2" stroke-width="2"/>
+                            <!-- Gotas de água -->
+                            <circle cx="58" cy="108" r="1.5" fill="#4A90E2"/>
+                            <circle cx="148" cy="108" r="1.5" fill="#4A90E2"/>
+                            <circle cx="238" cy="108" r="1.5" fill="#4A90E2"/>
+                            <!-- Texto -->
+                            <text x="150" y="190" text-anchor="middle" fill="#228B22" font-size="14" font-weight="bold">Horta Agroecológica</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="carousel-slide">
+                        <svg width="300" height="200" viewBox="0 0 300 200" class="project-image">
+                            <!-- Fundo -->
+                            <rect width="300" height="200" fill="#FFF8E1"/>
+                            <!-- Sistema integrado -->
+                            <rect x="50" y="60" width="200" height="100" fill="#E3F2FD" stroke="#1E40AF" stroke-width="2"/>
+                            <!-- Caixa d'água -->
+                            <rect x="70" y="40" width="40" height="30" fill="#4A90E2"/>
+                            <rect x="75" y="35" width="30" height="10" fill="#1E40AF"/>
+                            <!-- Conexões -->
+                            <line x1="90" y1="70" x2="90" y2="90" stroke="#666" stroke-width="3"/>
+                            <line x1="90" y1="90" x2="150" y2="90" stroke="#666" stroke-width="3"/>
+                            <line x1="150" y1="90" x2="150" y2="120" stroke="#666" stroke-width="3"/>
+                            <!-- Tanque de peixes -->
+                            <ellipse cx="180" cy="120" rx="50" ry="25" fill="#4A90E2"/>
+                            <ellipse cx="170" cy="118" rx="8" ry="4" fill="#FFD700"/>
+                            <ellipse cx="190" cy="122" rx="6" ry="3" fill="#FF6347"/>
+                            <!-- Horta -->
+                            <rect x="60" y="140" width="80" height="15" fill="#228B22"/>
+                            <circle cx="80" cy="135" r="5" fill="#32CD32"/>
+                            <circle cx="100" cy="135" r="5" fill="#32CD32"/>
+                            <circle cx="120" cy="135" r="5" fill="#32CD32"/>
+                            <!-- Setas de fluxo -->
+                            <polygon points="130,85 140,90 130,95" fill="#FF6347"/>
+                            <polygon points="170,105 180,110 170,115" fill="#FF6347"/>
+                            <!-- Texto -->
+                            <text x="150" y="190" text-anchor="middle" fill="#1E40AF" font-size="14" font-weight="bold">Sistema Integrado</text>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Indicadores -->
+                <div class="carousel-indicators">
+                    <span class="indicator active" onclick="showSlide(0)"></span>
+                    <span class="indicator" onclick="showSlide(1)"></span>
+                    <span class="indicator" onclick="showSlide(2)"></span>
+                    <span class="indicator" onclick="showSlide(3)"></span>
+                </div>
+                
+                <!-- Botões de navegação -->
+                <button class="carousel-btn prev" onclick="prevSlide()">❮</button>
+                <button class="carousel-btn next" onclick="nextSlide()">❯</button>
+            </div>
+        </div>
+
+        <!-- Slide Introdução -->
+        <div class="slide">
+            <h2 class="section-title">Introdução</h2>
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <span class="icon">🌍</span>
+                    <h3>Desafios Socioambientais</h3>
+                    <p>Enfrentando os desafios ambientais através da educação e práticas sustentáveis</p>
+                </div>
+                <div class="intro-card">
+                    <span class="icon">♻️</span>
+                    <h3>Soluções Sustentáveis</h3>
+                    <p>Implementando tecnologias verdes e práticas ecológicas inovadoras</p>
+                </div>
+                <div class="intro-card">
+                    <span class="icon">👥</span>
+                    <h3>Formação Cidadã Crítica</h3>
+                    <p>Desenvolvendo consciência ambiental e responsabilidade social</p>
+                </div>
+                <div class="intro-card">
+                    <span class="icon">🏫</span>
+                    <h3>Escola como Espaço de Transformação</h3>
+                    <p>Transformando o ambiente escolar em laboratório de sustentabilidade</p>
+                </div>
+                <div class="intro-card">
+                    <span class="icon">📚</span>
+                    <h3>Sistema Educativo e Sustentável</h3>
+                    <p>Integrando educação ambiental com práticas sustentáveis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide Pergunta Central -->
+        <div class="slide">
+            <h2 class="section-title">Pergunta Central</h2>
+            <div class="question-box">
+                De que forma a integração de água da chuva, irrigação sustentável, horta agroecológica e piscicultura pode contribuir para a aprendizagem e a consciência ambiental dos estudantes e da comunidade?
+            </div>
+        </div>
+
+        <!-- Slide Objetivos -->
+        <div class="slide">
+            <h2 class="section-title">Objetivos do Projeto</h2>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <span class="icon">🏗️</span>
+                    <h3>Desenvolver</h3>
+                    <p>Projeto Sustentável Integrado que combine múltiplas tecnologias verdes</p>
+                </div>
+                <div class="objective-card">
+                    <span class="icon">💧</span>
+                    <h3>Captar</h3>
+                    <p>Água da chuva através de sistema eficiente e sustentável</p>
+                </div>
+                <div class="objective-card">
+                    <span class="icon">🐟</span>
+                    <h3>Promover</h3>
+                    <p>Piscicultura educativa como ferramenta de aprendizagem</p>
+                </div>
+                <div class="objective-card">
+                    <span class="icon">🌱</span>
+                    <h3>Adotar</h3>
+                    <p>Irrigação sustentável para otimização do uso da água</p>
+                </div>
+                <div class="objective-card">
+                    <span class="icon">🥬</span>
+                    <h3>Criar</h3>
+                    <p>Horta escolar agroecológica para educação ambiental</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide Materiais -->
+        <div class="slide">
+            <h2 class="section-title">Materiais Utilizados</h2>
+            
+            <h3 style="color: #1e40af; margin-top: 30px; margin-bottom: 20px;">Sistema de Captação (Calha)</h3>
+            <table class="materials-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantidade</th>
+                        <th>Preço Unitário</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Garrafas PET</td>
+                        <td>60 unidades</td>
+                        <td>Reutilizadas</td>
+                        <td class="price">R$ 0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Ripas de 1m</td>
+                        <td>12 unidades</td>
+                        <td>R$ 5,51</td>
+                        <td class="price">R$ 66,00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #1e40af; margin-top: 40px; margin-bottom: 20px;">Sistema de Criação de Peixe e Irrigação</h3>
+            <table class="materials-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantidade</th>
+                        <th>Preço Unitário</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Caixa de 1000L</td>
+                        <td>1 unidade</td>
+                        <td>R$ 474,49</td>
+                        <td class="price">R$ 474,49</td>
+                    </tr>
+                    <tr>
+                        <td>Tambores 250L</td>
+                        <td>2 unidades</td>
+                        <td>R$ 75,25</td>
+                        <td class="price">R$ 150,50</td>
+                    </tr>
+                    <tr>
+                        <td>Cano de 25mm</td>
+                        <td>28 metros</td>
+                        <td>R$ 2,50/m</td>
+                        <td class="price">R$ 70,00</td>
+                    </tr>
+                    <tr>
+                        <td>Conexões T</td>
+                        <td>8 unidades</td>
+                        <td>R$ 4,90</td>
+                        <td class="price">R$ 39,20</td>
+                    </tr>
+                    <tr>
+                        <td>Joelhos</td>
+                        <td>6 unidades</td>
+                        <td>R$ 5,00</td>
+                        <td class="price">R$ 30,00</td>
+                    </tr>
+                    <tr>
+                        <td>Encaixe de tampo</td>
+                        <td>2 unidades</td>
+                        <td>R$ 20,00</td>
+                        <td class="price">R$ 40,00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; border-radius: 15px;">
+                <h3>Investimento Total: <span style="font-size: 1.5em;">R$ 870,19</span></h3>
+            </div>
+        </div>
+
+        <!-- Slide Considerações Finais -->
+        <div class="slide">
+            <h2 class="section-title">Considerações Finais</h2>
+            <div class="conclusions-grid">
+                <div class="conclusion-card">
+                    <span class="icon">💰</span>
+                    <h3>Economia</h3>
+                    <p>Redução significativa de água e custos operacionais, gerando economia sustentável</p>
+                </div>
+                <div class="conclusion-card">
+                    <span class="icon">💡</span>
+                    <h3>Protagonismo</h3>
+                    <p>Desenvolvimento do protagonismo estudantil através de práticas inovadoras</p>
+                </div>
+                <div class="conclusion-card">
+                    <span class="icon">🚀</span>
+                    <h3>Inovação</h3>
+                    <p>Implementação de soluções tecnológicas sustentáveis e criativas</p>
+                </div>
+                <div class="conclusion-card">
+                    <span class="icon">🌿</span>
+                    <h3>Consciência</h3>
+                    <p>Formação de consciência ambiental crítica e responsável</p>
+                </div>
+                <div class="conclusion-card">
+                    <span class="icon">💵</span>
+                    <h3>Renda</h3>
+                    <p>Potencial geração de renda através da piscicultura e horta sustentável</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Remove active class from all slides and indicators
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            // Add active class to current slide and indicator
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            const next = (currentSlide + 1) % totalSlides;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            const prev = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(prev);
+        }
+
+        // Auto-play carousel
+        setInterval(nextSlide, 4000);
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let endX = 0;
+
+        const carousel = document.querySelector('.carousel');
+
+        carousel.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        carousel.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = startX - endX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9890fca8f1392755',t:'MTc1OTU0MjE5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
